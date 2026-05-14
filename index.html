@@ -1,0 +1,992 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sanjana Portfolio | Web Designing Student</title>
+
+  <meta name="description" content="Sanjana's personal portfolio website showcasing web designing skills, blogs, and projects.">
+  <meta name="keywords" content="Sanjana, Portfolio, Web Designing, HTML, CSS, JavaScript">
+  <meta name="author" content="Sanjana Singh">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="icon" href="favicon.ico">
+
+  <!-- Open Graph SEO -->
+  <meta property="og:title" content="Sanjana Portfolio">
+  <meta property="og:description" content="Web Designing portfolio with blogs and projects">
+  <meta property="og:image" content="sanjana.webp">
+  <meta property="og:type" content="website">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background-color: #f2f4ff;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(118, 75, 162, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 0%, rgba(102, 126, 234, 0.22), transparent 28%),
+        linear-gradient(160deg, #f7f9ff 0%, #eef2ff 50%, #f8f5ff 100%);
+      background-attachment: fixed;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+    nav {
+      background: black;
+      padding: 15px;
+      text-align: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      margin: 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: yellow;
+      letter-spacing: 1px;
+    }
+
+    #darkModeBtn {
+        padding: 8px 12px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        background: white;
+    }
+
+    #navbar.scrolled {
+      background: #222;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      margin-top: 60px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero img {
+      width: 150px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      border: 3px solid white;
+      transition: 0.3s;
+      box-shadow: 0 0px 25px rgba(255,255,255,0.4);
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .hero p {
+      margin: 10px 0 20px;
+    }
+
+    #typing {
+      font-weight: bold;
+      color: #ffd700;
+      border-right: 2px solid white;
+      padding-right: 5px;
+    }
+
+    .hero button {
+      padding: 12px 25px;
+      margin: 8px;
+      border: none;
+      background: black;
+      color: white;
+      cursor: pointer;
+      border-radius: 25px;
+      transition: 0.3s;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .hero button:hover {
+      transform: scale(1.1);
+      background: white;
+      color: black;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* SKILLS */
+    .skills {
+      background: rgba(245, 245, 245, 0.9);
+      padding: 80px;
+      text-align: center;
+    }
+
+    .skills p {
+      background: white;
+      padding: 10px;
+      margin: 10px auto;
+      width: 150px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skills p:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+
+    .skills p.active-skill {
+      background: #111;
+      color: white;
+    }
+
+    /* ABOUT */
+    .about {
+      background: rgba(255, 255, 255, 0.78);
+      padding: 100px;
+      text-align: center;
+    }
+
+    .about-image {
+      margin: 30px auto 0;
+      max-width: 700px;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+      border: 2px solid #e8e8e8;
+    }
+
+    .about-image figcaption {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* RESUME */
+    .resume {
+      background: rgba(255, 255, 255, 0.82);
+      padding: 90px 24px;
+      text-align: center;
+    }
+
+    .resume-card {
+      max-width: 760px;
+      margin: 30px auto 0;
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .resume-card iframe {
+      width: 100%;
+      height: 520px;
+      border: 0;
+      border-radius: 12px;
+      background: #f8f8f8;
+    }
+
+    .resume-actions {
+      margin-top: 18px;
+    }
+
+    .resume-actions a button {
+      margin: 8px;
+    }
+
+    /* BLOGS / PROJECTS */
+    .projects {
+      background: rgba(255, 255, 255, 0.82);
+      text-align: center;
+      padding: 80px;
+    }
+
+    .blog-card {
+      background: white;
+      padding: 30px;
+      margin: 20px auto;
+      width: 300px;
+      border-radius: 10px;
+      transition: 0.3s;
+      animation: fadeIn 1s ease;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .blog-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .blog-actions {
+      margin-top: 14px;
+    }
+
+    .like-btn {
+      border: none;
+      background: #ffe7ee;
+      color: #d22062;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .like-btn:hover {
+      transform: translateY(-2px);
+      background: #ffd3e2;
+    }
+
+    .like-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* SEARCH */
+    .search-section {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .search-section input {
+      padding: 12px;
+      width: 250px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    /* CONTACT */
+    .contact {
+  background: rgba(255, 255, 255, 0.86);
+  text-align: center;
+  padding: 80px;
+    }
+
+    .contact form {
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .contact label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .contact input,
+    .contact textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    .contact textarea {
+      height: 120px;
+      resize: none;
+    }
+
+    .contact button {
+      padding: 12px 25px;
+      margin-top: 20px;
+      border: none;
+      background: black;
+      color: white;
+      cursor: pointer;
+      border-radius: 25px;
+      transition: 0.3s;
+      width: 100%;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .contact button:hover {
+      background: #333;
+      transform: scale(1.05);
+    }
+
+    .contact p {
+      margin-top: 15px;
+      padding: 10px;
+      display: inline-block;
+      border-radius: 5px;
+    }
+
+    .char-count {
+      display: block;
+      text-align: right;
+      color: #666;
+      margin-top: -8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    #backToTop {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      z-index: 1200;
+    }
+
+    #backToTop.show-top {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* DARK MODE CONTACT */
+    .dark .contact input,
+    .dark .contact textarea {
+      background: #222;
+      color: white;
+      border: 1px solid #555;
+    }
+
+    .dark .contact label {
+      color: white;
+    }
+
+    /* SOCIAL ICONS */
+
+    .social-icons {
+      margin-top: 20px;
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 28px;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: yellow;
+      transform: scale(1.2);
+    }
+
+    /* FULL WEBSITE DARK MODE */
+
+    body.dark {
+      background-color: #111317;
+      background-image:
+        radial-gradient(circle at 15% 25%, rgba(66, 48, 90, 0.45), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(35, 37, 38, 0.6), transparent 30%),
+        linear-gradient(155deg, #0f1117 0%, #151923 45%, #111217 100%);
+      background-attachment: fixed;
+      color: white;
+    }
+
+    /* Navbar */
+    body.dark nav {
+      background: #1e1e1e;
+    }
+
+    /* Navbar links */
+    body.dark nav a {
+      color: white;
+    }
+
+    /* Hero section */
+    body.dark .hero {
+      background: linear-gradient(135deg, #232526, #414345);
+    }
+
+    /* Skills */
+    body.dark .skills {
+      background: rgba(28, 28, 28, 0.88);
+     color: white;
+    }
+
+    body.dark .skills p {
+      background: #2a2a2a;
+      color: white;
+    }
+
+    /* About */
+    body.dark .about {
+      background: rgba(24, 24, 24, 0.86);
+      color: white;
+    }
+
+    body.dark .about-image img {
+      border: 2px solid #383838;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+
+    body.dark .about-image figcaption {
+      color: #cfcfcf;
+    }
+
+    body.dark .resume {
+      background: rgba(24, 24, 24, 0.86);
+      color: white;
+    }
+
+    body.dark .resume-card {
+      background: #222;
+      color: white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+    }
+
+    body.dark .resume-card iframe {
+      background: #111;
+    }
+
+    /* Blogs */
+    body.dark .projects {
+      background: rgba(32, 32, 32, 0.88);
+      color: white;
+    }
+
+    /* Blog cards */
+    body.dark .blog-card {
+      background: #2b2b2b;
+      color: white;
+    }
+
+    body.dark .like-btn {
+      background: #3a2830;
+      color: #ff93ba;
+    }
+
+    /* Search input */
+    body.dark .search-section input {
+      background: #333;
+      color: white;
+      border: 1px solid #555;
+    }
+
+    /* Contact section */
+    body.dark .contact {
+      background: rgba(24, 24, 24, 0.86);
+      color: white;
+    }
+
+    /* Contact form */
+    body.dark .contact input,
+    body.dark .contact textarea {
+      background: #222;
+      color: white;
+      border: 1px solid #555;
+    }
+
+    /* Labels */
+    body.dark .contact label {
+      color: white;
+    }
+
+    body.dark .char-count {
+      color: #cfcfcf;
+    }
+
+    /* Buttons */
+    body.dark button {
+      background: #333;
+      color: white;
+    }
+
+    /* Button hover */
+    body.dark button:hover {
+       background: white;
+       color: black;
+    }
+
+    /* Footer */
+    body.dark footer {
+       background: black;
+       color: white;
+    }
+
+    /*FOOTER*/
+    footer {
+        text-align: center;
+        padding: 20px;
+        background: black;
+        color: white;
+        font-size: 14px;
+        letter-spacing: 1px;
+      }
+
+    /* SCROLL ANIMATION */
+    .hidden {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+
+    .show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .blog-card {
+        width: 90%;
+      }
+
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+
+      .about {
+        padding: 70px 24px;
+      }
+
+      .skills,
+      .projects,
+      .contact {
+        padding: 70px 24px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+  <nav id="navbar">
+    <a href="#hero">Hero</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+    <a href="#resume">Resume</a>
+    <a href="#blogs">Blogs</a>
+    <a href="#contact">Contact</a>
+
+    <button type="button" id="darkModeBtn" aria-label="Toggle Dark Mode">🌙</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="hero">
+
+    <img src="sanjana.webp" width="150" alt="Sanjana Singh Web Designing Student Profile Photo" loading="lazy">
+
+    <h1>Hello, I'm Sanjana 👋</h1>
+    <p><span id="typing"></span></p>
+
+    <a href="mailto:sanjanasksingh617@gmail.com?subject=Hire Me&body=Hello Sanjana, I want to hire you">
+      <button>Hire Me</button>
+    </a>
+
+    <a href="resume.pdf.txt" target="_blank" rel="noopener noreferrer" aria-label="Download Resume">
+  <button type="button">Download Resume</button>
+    </a>
+
+    <div class="social-icons">
+  <a href="https://github.com/" target="_blank">
+    <i class="fa-brands fa-github"></i>
+  </a>
+
+  <a href="https://linkedin.com/" target="_blank">
+    <i class="fa-brands fa-linkedin"></i>
+  </a>
+
+  <a href="https://instagram.com/" target="_blank">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+</div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="skills hidden">
+    <h2>My Skills</h2>
+    <p class="skill-chip" data-skill="html">HTML</p>
+    <p class="skill-chip" data-skill="css">CSS</p>
+    <p class="skill-chip" data-skill="javascript">JavaScript</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about hidden">
+    <h2>About Me</h2>
+    <p>
+      I am a beginner web designing student passionate about creating beautiful,
+      responsive, and user-friendly websites using HTML, CSS, and JavaScript.
+    </p>
+    <figure class="about-image">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Laptop workspace used for web design practice" loading="lazy">
+      <figcaption>My creative coding workspace and learning environment.</figcaption>
+    </figure>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume" class="resume hidden">
+    <h2>Resume</h2>
+    <p>View and download my resume below.</p>
+
+    <div class="resume-card">
+      <iframe src="resume.pdf.txt" title="Sanjana Resume PDF preview"></iframe>
+      <div class="resume-actions">
+        <a href="resume.pdf.txt" target="_blank" rel="noopener noreferrer">
+          <button type="button">Open Resume</button>
+        </a>
+        <a href="resume.pdf.txt" download>
+          <button type="button">Download Resume</button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOGS -->
+  <section id="blogs" class="projects hidden">
+    <h2>My Blogs</h2>
+
+    <div class="search-section">
+      <input type="text" id="searchBox" placeholder="Search blogs..." aria-label="Search blogs">
+    </div>
+
+    <div class="blog-card" data-topic="html">
+      <h3>HTML Basics</h3>
+      <p>Learn the fundamentals of HTML for web development.</p>
+      <a href="blog1.html"><button>Read More</button></a>
+      <div class="blog-actions">
+        <button class="like-btn" data-blog-id="html-basics" type="button">❤️ Like <span>0</span></button>
+      </div>
+    </div>
+
+    <div class="blog-card" data-topic="css">
+      <h3>CSS Styling Tips</h3>
+      <p>Make your website beautiful using CSS.</p>
+      <a href="blog2.html"><button>Read More</button></a>
+      <div class="blog-actions">
+        <button class="like-btn" data-blog-id="css-styling" type="button">❤️ Like <span>0</span></button>
+      </div>
+    </div>
+
+    <div class="blog-card" data-topic="javascript">
+      <h3>JavaScript for Beginners</h3>
+      <p>Add interactivity and dynamic features.</p>
+      <a href="blog3.html"><button>Read More</button></a>
+      <div class="blog-actions">
+        <button class="like-btn" data-blog-id="js-beginners" type="button">❤️ Like <span>0</span></button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact hidden">
+    <h2>Contact Me</h2>
+
+    <form id="contactForm">
+      <label for="name">Name:</label><br>
+      <input type="text" id="name" placeholder="Your Name" aria-label="Your Name" required>
+
+      <label for="email">Email:</label><br>
+      <input type="email" id="email" placeholder="Your Email" aria-label="Your Email" required>
+
+      <label for="message">Message:</label><br>
+      <textarea id="message" placeholder="Your Message" aria-label="Your Message" maxlength="300" required></textarea>
+      <small id="messageCount" class="char-count">0 / 300</small>
+
+      <button type="submit">Send</button>
+      <p id="error"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer style="text-align:center; padding:20px; background:black; color:white;">
+  <p>© 2026 Sanjana Singh | All Rights Reserved</p>
+</footer>
+
+<button id="backToTop" aria-label="Back to top" type="button">↑</button>
+
+<script>
+// 🔹 Navbar scroll effect
+window.addEventListener("scroll", function () {
+  let navbar = document.getElementById("navbar");
+
+  if (navbar) {
+    if (window.scrollY > 50) {
+      navbar.classList.add("scrolled");
+    } else {
+      navbar.classList.remove("scrolled");
+    }
+  }
+});
+
+
+// 🔹 Dark mode toggle + save
+let btn = document.getElementById("darkModeBtn");
+
+if (btn) {
+  btn.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+      btn.innerHTML = "☀️";
+      localStorage.setItem("theme", "dark");
+    } else {
+      btn.innerHTML = "🌙";
+      localStorage.setItem("theme", "light");
+    }
+  });
+}
+
+window.onload = function () {
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+    btn.innerHTML = "☀️";
+  } else {
+    btn.innerHTML = "🌙";
+  }
+};
+
+
+// 🔹 Form validation
+let contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let message = document.getElementById("message").value.trim();
+    let error = document.getElementById("error");
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (name === "" || email === "" || message === "") {
+      error.innerText = "⚠️ All fields are required!";
+      error.style.color = "red";
+      return;
+    }
+
+    if (!email.match(emailPattern)) {
+      error.innerText = "⚠️ Invalid email!";
+      error.style.color = "red";
+      return;
+    }
+
+    error.innerText = "✅ Form submitted successfully!";
+    error.style.color = "green";
+  });
+}
+
+
+// 🔹 Search blog posts
+let searchBox = document.getElementById("searchBox");
+const skillChips = document.querySelectorAll(".skill-chip");
+
+function applyBlogFilter(filter) {
+  const posts = document.querySelectorAll(".blog-card");
+
+  posts.forEach(post => {
+    const title = post.querySelector("h3").innerText.toLowerCase();
+    const topic = post.getAttribute("data-topic");
+
+    if (title.includes(filter) || topic.includes(filter) || filter === "") {
+      post.style.display = "block";
+    } else {
+      post.style.display = "none";
+    }
+  });
+}
+
+if (searchBox) {
+  searchBox.addEventListener("input", function () {
+    let filter = searchBox.value.toLowerCase();
+    applyBlogFilter(filter);
+    skillChips.forEach(chip => chip.classList.remove("active-skill"));
+  });
+}
+
+skillChips.forEach(chip => {
+  chip.addEventListener("click", () => {
+    const selectedSkill = chip.getAttribute("data-skill");
+
+    skillChips.forEach(item => item.classList.remove("active-skill"));
+    chip.classList.add("active-skill");
+
+    if (searchBox) {
+      searchBox.value = selectedSkill;
+    }
+
+    applyBlogFilter(selectedSkill);
+  });
+});
+
+// 🔹 Blog likes with localStorage persistence
+const likeButtons = document.querySelectorAll(".like-btn");
+let blogLikes = JSON.parse(localStorage.getItem("blogLikes")) || {};
+
+likeButtons.forEach(button => {
+  const blogId = button.getAttribute("data-blog-id");
+  const countElement = button.querySelector("span");
+  countElement.innerText = blogLikes[blogId] || 0;
+
+  button.addEventListener("click", () => {
+    blogLikes[blogId] = (blogLikes[blogId] || 0) + 1;
+    countElement.innerText = blogLikes[blogId];
+    localStorage.setItem("blogLikes", JSON.stringify(blogLikes));
+  });
+});
+
+// 🔹 Live message character count
+const messageField = document.getElementById("message");
+const messageCount = document.getElementById("messageCount");
+
+if (messageField && messageCount) {
+  messageField.addEventListener("input", () => {
+    messageCount.innerText = `${messageField.value.length} / 300`;
+  });
+}
+
+
+/* =========================
+   TYPING ANIMATION
+========================= */
+
+const textArray = [
+  "Web Designing Student",
+  "Frontend Learner",
+  "Blog Creator",
+  "JavaScript Beginner"
+];
+
+let typingElement = document.getElementById("typing");
+
+let textIndex = 0;
+let charIndex = 0;
+
+function typeEffect() {
+
+  if (charIndex < textArray[textIndex].length) {
+
+    typingElement.innerHTML +=
+      textArray[textIndex].charAt(charIndex);
+
+    charIndex++;
+
+    setTimeout(typeEffect, 100);
+
+  } else {
+
+    setTimeout(eraseEffect, 1500);
+  }
+}
+
+function eraseEffect() {
+
+  if (charIndex > 0) {
+
+    typingElement.innerHTML =
+      textArray[textIndex].substring(0, charIndex - 1);
+
+    charIndex--;
+
+    setTimeout(eraseEffect, 50);
+
+  } else {
+
+    textIndex++;
+
+    if (textIndex >= textArray.length) {
+      textIndex = 0;
+    }
+
+    setTimeout(typeEffect, 500);
+  }
+}
+
+typeEffect();
+// SCROLL REVEAL ANIMATION
+
+const hiddenElements = document.querySelectorAll(".hidden");
+const backToTopBtn = document.getElementById("backToTop");
+
+function revealOnScroll() {
+  hiddenElements.forEach(el => {
+    const elementTop = el.getBoundingClientRect().top;
+
+    if (elementTop < window.innerHeight - 100) {
+      el.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll", () => {
+  revealOnScroll();
+
+  if (backToTopBtn) {
+    if (window.scrollY > 250) {
+      backToTopBtn.classList.add("show-top");
+    } else {
+      backToTopBtn.classList.remove("show-top");
+    }
+  }
+
+});
+
+if (backToTopBtn) {
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+revealOnScroll();
+</script>
+
+</body>
+</html>
